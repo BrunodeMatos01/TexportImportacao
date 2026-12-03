@@ -1,0 +1,344 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-papel: #f2f0ea;
+  --color-papel-2: #e8e5dc;
+  --color-branco: #fbfaf7;
+  --color-tinta: #131210;
+  --color-tinta-2: #5d5951;
+  --color-tinta-3: #8d887e;
+  --color-bronze: #8a6526;
+  --color-bronze-claro: #c7a05a;
+  --color-noite: #0f0e0d;
+  --color-linha: rgb(19 18 16 / 0.15);
+  --color-linha-clara: rgb(242 240 234 / 0.16);
+
+  --font-sans: var(--fonte-texto), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--fonte-mono), ui-monospace, monospace;
+
+  --breakpoint-xs: 26rem;
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --margem: clamp(1.15rem, 3.4vw, 3.25rem);
+  --cabecalho: 4.25rem;
+}
+
+html {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--cabecalho) + 1rem);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 350;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@layer components {
+/* ---------- Tipografia ---------- */
+
+.titulo {
+  font-weight: 250;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.titulo-xl {
+  font-size: clamp(2.7rem, 8.4vw, 8.6rem);
+}
+/* Título do topo da home: o tamanho acompanha a largura E a altura da tela, para o texto e os botões caberem sempre. */
+.titulo-hero {
+  font-size: clamp(2.3rem, min(8.4vw, 6.2svh), 4.6rem);
+}
+@media (min-width: 64rem) {
+  .titulo-hero {
+    font-size: clamp(2.6rem, min(6.4vw, 11.4svh), 8.6rem);
+  }
+}
+.titulo-lg {
+  font-size: clamp(2.2rem, 5.6vw, 5.4rem);
+}
+.titulo-md {
+  font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+  line-height: 1.04;
+}
+.titulo-sm {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.rotulo {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Nome da seção, acima do título. */
+.sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
+.sobretitulo::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.texto {
+  color: var(--color-tinta-2);
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ---------- Estrutura ---------- */
+
+.caixa {
+  padding-inline: var(--margem);
+  margin-inline: auto;
+  width: 100%;
+  max-width: 110rem;
+}
+
+.fio {
+  height: 1px;
+  background: var(--color-linha);
+  width: 100%;
+}
+
+/* Marcas de registro nos cantos, como em desenho técnico. */
+.mira {
+  position: relative;
+}
+.mira::before,
+.mira::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  opacity: 0.45;
+}
+.mira::before {
+  top: -5px;
+  left: -5px;
+}
+.mira::after {
+  bottom: -5px;
+  right: -5px;
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  --fundo: var(--color-tinta);
+  --frente: var(--color-papel);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 2.9rem;
+  padding: 0 1.3rem;
+  border: 1px solid var(--fundo);
+  background: var(--fundo);
+  color: var(--frente);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.45s var(--ease-saida), border-color 0.45s var(--ease-saida);
+  white-space: nowrap;
+}
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-bronze);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-saida);
+}
+.botao:hover::before,
+.botao:focus-visible::before {
+  transform: translateY(0);
+}
+.botao:hover,
+.botao:focus-visible {
+  border-color: var(--color-bronze);
+  color: #fff;
+}
+.botao .seta {
+  transition: transform 0.45s var(--ease-saida);
+}
+.botao:hover .seta {
+  transform: translateX(4px);
+}
+.botao-linha {
+  --fundo: transparent;
+  --frente: currentColor;
+  border-color: currentColor;
+}
+.botao-linha:not(:hover):not(:focus-visible) {
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.botao[disabled] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.link-fio {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.45s var(--ease-saida);
+  padding-bottom: 2px;
+}
+.link-fio:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* ---------- Peças soltas ---------- */
+
+.peca {
+  display: block;
+  filter: drop-shadow(0 18px 22px rgb(19 18 16 / 0.2));
+  will-change: transform;
+}
+
+/* ---------- Campos ---------- */
+
+.campo {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-linha);
+  padding: 0.7rem 0 0.65rem;
+  font: inherit;
+  font-weight: 350;
+  color: inherit;
+  border-radius: 0;
+  transition: border-color 0.3s;
+}
+.campo::placeholder {
+  color: var(--color-tinta-3);
+}
+.campo:focus {
+  outline: none;
+  border-bottom-color: var(--color-bronze);
+}
+select.campo {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+} /* fim de @layer components */
+
+/* ---------- Animações de entrada ---------- */
+
+/* Só esconde o que vai ser animado quando o JavaScript está ativo. */
+.js [data-revelar] {
+  opacity: 0;
+}
+.js [data-linhas] {
+  visibility: hidden;
+}
+
+.linha-mascara {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+@keyframes esteira {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* Textura sutil de papel por cima de tudo. */
+.grao {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

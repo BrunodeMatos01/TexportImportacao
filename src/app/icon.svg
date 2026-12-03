@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2c27c"/>
+      <stop offset="1" stop-color="#a57a33"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0f0e0d"/>
+  <path transform="translate(32 32.6) scale(.86) translate(-32 -32.5)" fill="url(#ouro)"
+    d="M9 13H55L56.500 27H54.600C53.500 22.500 50 20.500 44 20.500H36.800V44C36.800 47.800 38.200 49.300 43.500 49.800V52H20.500V49.800C25.800 49.300 27.200 47.800 27.200 44V20.500H20C14 20.500 10.500 22.500 9.400 27H7.500Z"/>
+</svg>

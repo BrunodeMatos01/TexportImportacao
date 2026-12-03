@@ -1,0 +1,314 @@
+{
+  "afiador-yin": {
+    "w": 690,
+    "h": 900,
+    "pw": 523,
+    "ph": 720
+  },
+  "afiador-rebolo-bullmer": {
+    "w": 900,
+    "h": 763,
+    "pw": 674,
+    "ph": 304
+  },
+  "afiador-rebolo-gerber": {
+    "w": 900,
+    "h": 823,
+    "pw": 600,
+    "ph": 269
+  },
+  "bloco-deslizante-yin": {
+    "w": 900,
+    "h": 751,
+    "pw": 720,
+    "ph": 287
+  },
+  "bloco-trava-lectra": {
+    "w": 794,
+    "h": 900,
+    "pw": 720,
+    "ph": 669
+  },
+  "capa-cerdas-lectra": {
+    "w": 898,
+    "h": 900,
+    "pw": 720,
+    "ph": 519
+  },
+  "capa-lixas-lectra": {
+    "w": 900,
+    "h": 899,
+    "pw": 701,
+    "ph": 564
+  },
+  "capa-de-guia-de-ferramentas": {
+    "w": 900,
+    "h": 790,
+    "pw": 720,
+    "ph": 321
+  },
+  "capa-papeis": {
+    "w": 705,
+    "h": 900,
+    "pw": 520,
+    "ph": 720
+  },
+  "capas-laminas": {
+    "w": 668,
+    "h": 900,
+    "pw": 535,
+    "ph": 720
+  },
+  "cartuchos-alys-ink": {
+    "w": 412,
+    "h": 714,
+    "pw": 261,
+    "ph": 582
+  },
+  "cerdas-audaces-bristle": {
+    "w": 770,
+    "h": 900,
+    "pw": 686,
+    "ph": 682
+  },
+  "cerdas-bullmer": {
+    "w": 837,
+    "h": 900,
+    "pw": 720,
+    "ph": 564
+  },
+  "cerdas-kuris": {
+    "w": 763,
+    "h": 806,
+    "pw": 664,
+    "ph": 663
+  },
+  "cerdas-lectra-vector": {
+    "w": 844,
+    "h": 838,
+    "pw": 720,
+    "ph": 632
+  },
+  "cerdas-lectra": {
+    "w": 829,
+    "h": 900,
+    "pw": 720,
+    "ph": 536
+  },
+  "cerdas-yin": {
+    "w": 805,
+    "h": 798,
+    "pw": 720,
+    "ph": 622
+  },
+  "correias-bullmer-gg": {
+    "w": 900,
+    "h": 733,
+    "pw": 720,
+    "ph": 349
+  },
+  "correias-yin-132": {
+    "w": 852,
+    "h": 900,
+    "pw": 491,
+    "ph": 481
+  },
+  "correias-yin-240": {
+    "w": 643,
+    "h": 900,
+    "pw": 350,
+    "ph": 400
+  },
+  "correias-yin-355": {
+    "w": 771,
+    "h": 900,
+    "pw": 612,
+    "ph": 643
+  },
+  "correias-yin-390": {
+    "w": 772,
+    "h": 900,
+    "pw": 712,
+    "ph": 695
+  },
+  "correias-dentada-bullmer1": {
+    "w": 900,
+    "h": 854,
+    "pw": 720,
+    "ph": 523
+  },
+  "correias-dentada-bullmer2": {
+    "w": 900,
+    "h": 722,
+    "pw": 720,
+    "ph": 432
+  },
+  "correias-dentada-bullmer3": {
+    "w": 900,
+    "h": 792,
+    "pw": 720,
+    "ph": 514
+  },
+  "correias-dentada-bullmer4": {
+    "w": 900,
+    "h": 818,
+    "pw": 720,
+    "ph": 511
+  },
+  "correias-dentada-kuris": {
+    "w": 746,
+    "h": 900,
+    "pw": 641,
+    "ph": 720
+  },
+  "afiador-lectra-vt-5000-7000": {
+    "w": 900,
+    "h": 875,
+    "pw": 501,
+    "ph": 373
+  },
+  "guia-de-3-lixas-lectra": {
+    "w": 752,
+    "h": 565,
+    "pw": 642,
+    "ph": 180
+  },
+  "guia-de-ferramentas-2-0-yin": {
+    "w": 729,
+    "h": 900,
+    "pw": 502,
+    "ph": 565
+  },
+  "guia-de-ferramentas-2-5-yin": {
+    "w": 750,
+    "h": 900,
+    "pw": 487,
+    "ph": 537
+  },
+  "guia-de-ferramentas-3-furos": {
+    "w": 766,
+    "h": 900,
+    "pw": 500,
+    "ph": 476
+  },
+  "guia-de-lamina-lectra": {
+    "w": 900,
+    "h": 789,
+    "pw": 513,
+    "ph": 203
+  },
+  "kit-lectra-4000h-intermediario": {
+    "w": 900,
+    "h": 863,
+    "pw": 720,
+    "ph": 574
+  },
+  "kit-lectra-4000h-pesado": {
+    "w": 837,
+    "h": 900,
+    "pw": 669,
+    "ph": 720
+  },
+  "laminas-audaces": {
+    "w": 714,
+    "h": 900,
+    "pw": 570,
+    "ph": 720
+  },
+  "laminas-bullmer-8001-8002": {
+    "w": 739,
+    "h": 900,
+    "pw": 604,
+    "ph": 720
+  },
+  "laminas-gerber-gt7250-z7-s91": {
+    "w": 795,
+    "h": 900,
+    "pw": 720,
+    "ph": 674
+  },
+  "laminas-kuris": {
+    "w": 677,
+    "h": 900,
+    "pw": 523,
+    "ph": 720
+  },
+  "laminas-lectra-ix-100": {
+    "w": 758,
+    "h": 900,
+    "pw": 668,
+    "ph": 689
+  },
+  "laminas-lectra-mh8-mh9-mh88": {
+    "w": 663,
+    "h": 900,
+    "pw": 504,
+    "ph": 720
+  },
+  "laminas-lectra-q50-ix6": {
+    "w": 689,
+    "h": 900,
+    "pw": 567,
+    "ph": 720
+  },
+  "laminas-lectra-q80": {
+    "w": 692,
+    "h": 900,
+    "pw": 576,
+    "ph": 720
+  },
+  "laminas-yin": {
+    "w": 732,
+    "h": 900,
+    "pw": 659,
+    "ph": 720
+  },
+  "lixas-lectra-p80": {
+    "w": 670,
+    "h": 900,
+    "pw": 222,
+    "ph": 517
+  },
+  "lixas-p150-ix100": {
+    "w": 900,
+    "h": 791,
+    "pw": 670,
+    "ph": 151
+  },
+  "lixas-p150-lectra": {
+    "w": 900,
+    "h": 895,
+    "pw": 720,
+    "ph": 366
+  },
+  "papel-branco-plotag-1-20-250m": {
+    "w": 457,
+    "h": 900,
+    "pw": 115,
+    "ph": 720
+  },
+  "papel-branco-plotag-1m-250m": {
+    "w": 463,
+    "h": 900,
+    "pw": 150,
+    "ph": 720
+  },
+  "papel-pardo-plotag-2m-200m": {
+    "w": 504,
+    "h": 900,
+    "pw": 212,
+    "ph": 720
+  },
+  "teclado-bolha-lectra": {
+    "w": 636,
+    "h": 900,
+    "pw": 446,
+    "ph": 720
+  },
+  "yoke-gerber-z7": {
+    "w": 869,
+    "h": 900,
+    "pw": 684,
+    "ph": 447
+  }
+}
