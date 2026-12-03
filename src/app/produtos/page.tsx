@@ -7,13 +7,14 @@ import { Revelar } from '@/components/Revelar';
 import { GradeCategorias } from '@/components/GradeCategorias';
 import { ChamadaFinal } from '@/components/ChamadaFinal';
 import { JsonLd, migalhas } from '@/components/JsonLd';
+import { compartilhamento } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Catálogo de peças para máquinas industriais',
+  title: 'Catálogo de peças industriais',
   description:
-    'Catálogo de peças de reposição para máquinas industriais e de corte automático: lâminas, cerdas, lixas, afiadores, correias, kits de manutenção e mais. Importamos sob encomenda para todo o Brasil.',
+    'Catálogo de peças para máquinas industriais e de corte: lâminas, cerdas, lixas, afiadores, correias e kits. Importamos sob encomenda para todo o Brasil.',
   alternates: { canonical: '/produtos/' },
-  openGraph: { url: '/produtos/', title: 'Catálogo de peças para máquinas industriais' },
+  openGraph: compartilhamento('/produtos/', 'Catálogo de peças industriais'),
 };
 
 export default function Produtos() {

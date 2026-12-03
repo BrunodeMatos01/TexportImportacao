@@ -4,13 +4,14 @@ import { Revelar } from '@/components/Revelar';
 import { ListaMarcas } from '@/components/ListaMarcas';
 import { ChamadaFinal } from '@/components/ChamadaFinal';
 import { JsonLd, migalhas } from '@/components/JsonLd';
+import { compartilhamento } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Peças por marca de máquina de corte',
+  title: 'Peças por marca de máquina',
   description:
     'Peças de reposição por marca de máquina: Lectra, Gerber, Bullmer, Yin, Audaces, Kuris e outras sob encomenda. Importamos para todo o Brasil.',
   alternates: { canonical: '/marcas/' },
-  openGraph: { url: '/marcas/', title: 'Peças por marca de máquina de corte' },
+  openGraph: compartilhamento('/marcas/', 'Peças por marca de máquina'),
 };
 
 export default function Marcas() {

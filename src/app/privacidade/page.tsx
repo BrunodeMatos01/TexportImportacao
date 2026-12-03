@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import { SITE } from '@/data/site';
 import { TopoPagina } from '@/components/TopoPagina';
 import { JsonLd, migalhas } from '@/components/JsonLd';
+import { compartilhamento } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Política de privacidade',
   description: 'Como a Texport Importação trata os dados enviados pelo site, de acordo com a LGPD.',
   alternates: { canonical: '/privacidade/' },
-  openGraph: { url: '/privacidade/', title: 'Política de privacidade' },
+  openGraph: compartilhamento('/privacidade/', 'Política de privacidade'),
 };
 
 const BLOCOS = [
@@ -24,12 +25,12 @@ const BLOCOS = [
   {
     titulo: 'Serviços que participam',
     texto:
-      'O formulário é entregue por e-mail através do serviço EmailJS. Os botões de WhatsApp abrem uma conversa no aplicativo do WhatsApp, que tem a sua própria política. A medição de visitas é feita pelo Google Analytics.',
+      'O formulário é entregue por e-mail através do serviço EmailJS. Os botões de WhatsApp abrem uma conversa no aplicativo do WhatsApp, que tem a sua própria política. A medição de visitas é feita pelo Google Analytics e pelo Microsoft Clarity, e os anúncios no Instagram e no Facebook usam o Pixel da Meta.',
   },
   {
     titulo: 'Cookies e medição',
     texto:
-      'O Google Analytics só usa cookies se você aceitar no aviso do site. Se recusar, nenhuma informação de navegação fica guardada no seu aparelho para esse fim. Você pode mudar essa escolha a qualquer momento no link Cookies, no rodapé.',
+      'O Google Analytics, o Microsoft Clarity e o Pixel da Meta só usam cookies se você aceitar no aviso do site. Se recusar, o Clarity e o Pixel nem são carregados, e nenhuma informação de navegação fica guardada no seu aparelho para esse fim. Você pode mudar essa escolha a qualquer momento no link Cookies, no rodapé.',
   },
   {
     titulo: 'O que fica no seu navegador',

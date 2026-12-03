@@ -24,14 +24,24 @@ const mono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+/** Códigos de verificação (Google, Bing, Meta). Só entram na página os que estiverem preenchidos em site.ts. */
+function verificacoes(): Metadata['verification'] {
+  const codigos: Record<string, string> = SITE.verificacao;
+  const outros: Record<string, string> = {};
+  if (codigos.bing) outros['msvalidate.01'] = codigos.bing;
+  if (codigos.meta) outros['facebook-domain-verification'] = codigos.meta;
+  return { ...(codigos.google ? { google: codigos.google } : {}), other: outros };
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Importadora de peças para máquinas industriais | Texport Importação',
-    template: '%s | Texport Importação',
+    // Padrão do mercado: assunto da página primeiro e a marca curta no fim. Na home, a marca vem antes.
+    default: 'Texport | Peças para máquinas industriais',
+    template: '%s | Texport',
   },
   description:
-    'Importadora de peças de reposição para máquinas industriais, com atendimento em todo o Brasil. Lâminas, cerdas, lixas, correias e kits para máquinas de corte automático, e peças sob encomenda para a sua indústria.',
+    'Importadora de peças para máquinas industriais e de corte automático. Lâminas, cerdas, lixas, correias e kits, com peças sob encomenda para todo o Brasil.',
   applicationName: SITE.nome,
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
@@ -44,6 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
   formatDetection: { telephone: false },
+  verification: verificacoes(),
 };
 
 export const viewport: Viewport = {

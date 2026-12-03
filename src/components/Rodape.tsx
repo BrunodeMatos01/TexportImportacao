@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE } from '@/data/site';
 import { CATEGORIAS, MARCAS } from '@/data/catalogo';
 import { LinkWhatsApp } from './LinkWhatsApp';
+import { LinkMedido } from './LinkMedido';
 import { BotaoPreferencias } from './Consentimento';
 import { SetaDiagonal } from './Icones';
 
@@ -76,14 +77,14 @@ export function Rodape() {
               </a>
             </li>
             <li>
-              <a
+              <LinkMedido
                 href={SITE.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
+                medida="instagram_click"
+                local="rodape"
                 className="inline-flex items-center gap-2 text-papel/75 transition-colors hover:text-bronze-claro"
               >
                 Instagram <SetaDiagonal />
-              </a>
+              </LinkMedido>
             </li>
           </ul>
         </div>

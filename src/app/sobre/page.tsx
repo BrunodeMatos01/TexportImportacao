@@ -5,13 +5,14 @@ import { Revelar } from '@/components/Revelar';
 import { PecaGiratoria } from '@/components/PecaGiratoria';
 import { ChamadaFinal } from '@/components/ChamadaFinal';
 import { JsonLd, migalhas } from '@/components/JsonLd';
+import { compartilhamento } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Sobre a Texport Importação',
+  title: 'Sobre nós',
   description:
     'A Texport Importação, de Blumenau, SC, é importadora de peças de reposição para máquinas industriais e atende todo o Brasil.',
   alternates: { canonical: '/sobre/' },
-  openGraph: { url: '/sobre/', title: 'Sobre a Texport Importação' },
+  openGraph: compartilhamento('/sobre/', 'Sobre a Texport Importação'),
 };
 
 const PILARES = [

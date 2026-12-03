@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { iniciarMedicao, lerConsentimento, salvarConsentimento } from '@/lib/medicao';
+import { iniciarMedicao, lerConsentimento, paginaVista, salvarConsentimento } from '@/lib/medicao';
 
 const EVENTO_ABRIR = 'texport:abrir-consentimento';
 
@@ -44,7 +44,7 @@ export function Consentimento() {
       primeira.current = false;
       return;
     }
-    window.gtag?.('event', 'page_view', { page_path: caminho, page_location: location.href });
+    paginaVista(caminho);
   }, [caminho]);
 
   const responder = (valor: 'aceito' | 'recusado') => {

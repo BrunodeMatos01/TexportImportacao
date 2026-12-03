@@ -16,6 +16,7 @@ import { CardProduto } from '@/components/CardProduto';
 import { Faq, type Pergunta } from '@/components/Faq';
 import { ChamadaFinal } from '@/components/ChamadaFinal';
 import { JsonLd, migalhas, perguntas } from '@/components/JsonLd';
+import { compartilhamento, descricaoCurta } from '@/lib/seo';
 import { SetaDiagonal } from '@/components/Icones';
 
 type Props = { params: Promise<{ categoria: string }> };
@@ -34,12 +35,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = categoriaPorSlug(categoria);
   if (!c) return {};
   const marcas = marcasDaCategoria(c.slug).map((m) => m.nome);
-  const descricao = `${c.resumo} ${marcas.length > 1 ? `Compatíveis com ${lista(marcas)}. ` : ''}Importamos para todo o Brasil.`;
+  // O resumo e "todo o Brasil" entram sempre; a lista de marcas só se couber no limite do Google.
+  const descricao = descricaoCurta([
+    c.resumo,
+    'Importamos para todo o Brasil.',
+    marcas.length > 1 ? `Compatíveis com ${lista(marcas)}.` : '',
+  ]);
   return {
     title: c.titulo,
     description: descricao,
     alternates: { canonical: `/produtos/${c.slug}/` },
-    openGraph: { url: `/produtos/${c.slug}/`, title: c.titulo, description: descricao },
+    openGraph: compartilhamento(`/produtos/${c.slug}/`, c.titulo, descricao),
   };
 }
 

@@ -15,6 +15,7 @@ import { CardProduto } from '@/components/CardProduto';
 import { Faq, type Pergunta } from '@/components/Faq';
 import { ChamadaFinal } from '@/components/ChamadaFinal';
 import { JsonLd, migalhas, perguntas } from '@/components/JsonLd';
+import { compartilhamento, LIMITE_DESCRICAO } from '@/lib/seo';
 
 type Props = { params: Promise<{ marca: string }> };
 
@@ -35,12 +36,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!m) return {};
   const categorias = categoriasDaMarca(m.slug).map((c) => c.nome.toLowerCase());
   const titulo = `Peças para máquinas de corte ${m.nome}`;
-  const descricao = `Peças de reposição para máquinas de corte ${m.nome}: ${lista(categorias)}. Importamos para todo o Brasil.`;
+  // Lista todas as categorias se couber no limite do Google; senão, as cinco primeiras.
+  const inteira = `Peças para máquinas de corte ${m.nome}: ${lista(categorias)}. Importamos para todo o Brasil.`;
+  const descricao =
+    inteira.length <= LIMITE_DESCRICAO
+      ? inteira
+      : `Peças para máquinas de corte ${m.nome}: ${categorias.slice(0, 5).join(', ')} e mais. Importamos para todo o Brasil.`;
   return {
     title: titulo,
     description: descricao,
     alternates: { canonical: `/marcas/${m.slug}/` },
-    openGraph: { url: `/marcas/${m.slug}/`, title: titulo, description: descricao },
+    openGraph: compartilhamento(`/marcas/${m.slug}/`, titulo, descricao),
   };
 }
 

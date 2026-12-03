@@ -5,14 +5,15 @@ import { Revelar } from '@/components/Revelar';
 import { FormularioOrcamento } from '@/components/FormularioOrcamento';
 import { LinkWhatsApp } from '@/components/LinkWhatsApp';
 import { JsonLd, migalhas } from '@/components/JsonLd';
+import { compartilhamento } from '@/lib/seo';
 import { SetaDiagonal } from '@/components/Icones';
 
 export const metadata: Metadata = {
-  title: 'Orçamento de peças para máquinas industriais',
+  title: 'Orçamento de peças',
   description:
     'Peça orçamento de peças de reposição para máquinas industriais e de corte automático. Importamos sob encomenda e atendemos todo o Brasil.',
   alternates: { canonical: '/orcamento/' },
-  openGraph: { url: '/orcamento/', title: 'Orçamento de peças para máquinas industriais' },
+  openGraph: compartilhamento('/orcamento/', 'Orçamento de peças'),
 };
 
 export default function Orcamento() {
